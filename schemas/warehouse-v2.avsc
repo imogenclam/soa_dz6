@@ -1,0 +1,19 @@
+{
+  "type": "record",
+  "name": "WarehouseEvent",
+  "namespace": "course.warehouse",
+  "fields": [
+    {"name": "event_id","type": "string"},
+    {"name": "event_type","type": {"type": "enum","name": "Operation","symbols": ["PRODUCT_RECEIVED","PRODUCT_SHIPPED","PRODUCT_MOVED","PRODUCT_RESERVED","PRODUCT_RELEASED","INVENTORY_COUNTED","ORDER_CREATED","ORDER_COMPLETED"]}},
+    {"name": "timestamp","type": "string"},
+    {"name": "product_id","type": ["null","string"],"default": null},
+    {"name": "zone_id","type": ["null","string"],"default": null},
+    {"name": "from_zone","type": ["null","string"],"default": null},
+    {"name": "to_zone","type": ["null","string"],"default": null},
+    {"name": "order_id","type": ["null","string"],"default": null},
+    {"name": "quantity","type": ["null","int"],"default": null},
+    {"name": "counted_quantity","type": ["null","int"],"default": null},
+    {"name": "items","type": {"type": "array","items": {"type": "record","name": "OrderLine","fields": [{"name": "product_id","type": "string"},{"name": "zone_id","type": "string"},{"name": "quantity","type": "int"}]}},"default": []},
+    {"name": "supplier_id","type": ["null","string"],"default": null}
+  ]
+}

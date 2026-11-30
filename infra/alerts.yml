@@ -1,0 +1,10 @@
+groups:
+  - name: warehouse
+    rules:
+      - alert: WarehouseConsumerLag
+        expr: consumer_lag{job="warehouse-lag"} > 5
+        for: 12s
+        labels: {severity: warning}
+        annotations:
+          summary: 'Необработанные события в партиции {{ $labels.partition }}'
+          description: 'Группа warehouse-state-consumer отстаёт на {{ $value }} событий.'
