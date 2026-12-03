@@ -1,4 +1,5 @@
 import argparse
+from uuid import UUID
 
 from cassandra import ConsistencyLevel, ReadTimeout, Unavailable
 from cassandra.query import SimpleStatement
@@ -12,9 +13,17 @@ def main():
     parser.add_argument("product")
     parser.add_argument("expected", type=int)
     parser.add_argument("--one-down", action="store_true")
+    parser.add_argument("--event-id", type=UUID, help="Дождаться завершения обработки этого события")
     args = parser.parse_args()
     db = Store()
     try:
+        if args.event_id is not None:
+            def event_done():
+                plan = db.session.execute(db.read_plan, (args.event_id,)).one()
+                return plan is not None and plan.done
+
+            wait(event_done, f"событие {args.event_id} завершено", timeout=80)
+
         def read(level):
             statement = SimpleStatement(
                 "SELECT total_available FROM inventory_by_product WHERE product_id=%s",
